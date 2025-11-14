@@ -1,0 +1,97 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="512" height="512" fill="#0a0e27"/>
+  
+  <!-- Stars -->
+  <circle cx="100" cy="80" r="2" fill="#ffffff" opacity="0.6"/>
+  <circle cx="450" cy="120" r="2" fill="#ffffff" opacity="0.8"/>
+  <circle cx="80" cy="400" r="2" fill="#ffffff" opacity="0.7"/>
+  <circle cx="420" cy="450" r="2" fill="#ffffff" opacity="0.5"/>
+  <circle cx="150" cy="200" r="1.5" fill="#ffffff" opacity="0.6"/>
+  <circle cx="380" cy="300" r="1.5" fill="#ffffff" opacity="0.7"/>
+  
+  <!-- Outer orbit ring -->
+  <circle cx="256" cy="256" r="180" stroke="url(#gradient1)" stroke-width="3" fill="none" opacity="0.4" stroke-dasharray="10 15"/>
+  
+  <!-- Middle orbit ring -->
+  <circle cx="256" cy="256" r="140" stroke="url(#gradient2)" stroke-width="2.5" fill="none" opacity="0.5" stroke-dasharray="8 12"/>
+  
+  <!-- Inner orbit ring -->
+  <circle cx="256" cy="256" r="100" stroke="url(#gradient3)" stroke-width="2" fill="none" opacity="0.6" stroke-dasharray="6 10"/>
+  
+  <!-- Central satellite body -->
+  <circle cx="256" cy="256" r="50" fill="url(#satelliteGradient)"/>
+  <circle cx="256" cy="256" r="45" fill="#1a2847"/>
+  
+  <!-- Satellite details -->
+  <circle cx="256" cy="256" r="35" fill="url(#coreGradient)"/>
+  
+  <!-- Solar panels - left -->
+  <rect x="140" y="230" width="60" height="52" rx="3" fill="url(#panelGradient)" opacity="0.9"/>
+  <line x1="150" y1="240" x2="190" y2="240" stroke="#0a0e27" stroke-width="1.5" opacity="0.3"/>
+  <line x1="150" y1="250" x2="190" y2="250" stroke="#0a0e27" stroke-width="1.5" opacity="0.3"/>
+  <line x1="150" y1="260" x2="190" y2="260" stroke="#0a0e27" stroke-width="1.5" opacity="0.3"/>
+  <line x1="150" y1="270" x2="190" y2="270" stroke="#0a0e27" stroke-width="1.5" opacity="0.3"/>
+  
+  <!-- Solar panels - right -->
+  <rect x="312" y="230" width="60" height="52" rx="3" fill="url(#panelGradient)" opacity="0.9"/>
+  <line x1="322" y1="240" x2="362" y2="240" stroke="#0a0e27" stroke-width="1.5" opacity="0.3"/>
+  <line x1="322" y1="250" x2="362" y2="250" stroke="#0a0e27" stroke-width="1.5" opacity="0.3"/>
+  <line x1="322" y1="260" x2="362" y2="260" stroke="#0a0e27" stroke-width="1.5" opacity="0.3"/>
+  <line x1="322" y1="270" x2="362" y2="270" stroke="#0a0e27" stroke-width="1.5" opacity="0.3"/>
+  
+  <!-- Antenna -->
+  <line x1="256" y1="206" x2="256" y2="150" stroke="#4a9eff" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="256" cy="150" r="8" fill="#4a9eff"/>
+  <circle cx="256" cy="150" r="12" fill="none" stroke="#4a9eff" stroke-width="2" opacity="0.4"/>
+  <circle cx="256" cy="150" r="16" fill="none" stroke="#4a9eff" stroke-width="1.5" opacity="0.2"/>
+  
+  <!-- Signal waves -->
+  <path d="M 256 150 Q 280 130, 300 120" stroke="#4a9eff" stroke-width="2" fill="none" opacity="0.3" stroke-linecap="round"/>
+  <path d="M 256 150 Q 232 130, 212 120" stroke="#4a9eff" stroke-width="2" fill="none" opacity="0.3" stroke-linecap="round"/>
+  
+  <!-- Orbiting dots (representing tasks/features) -->
+  <circle cx="436" cy="256" r="8" fill="#4a9eff">
+    <animateTransform attributeName="transform" type="rotate" from="0 256 256" to="360 256 256" dur="20s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="256" cy="76" r="8" fill="#7c3aed">
+    <animateTransform attributeName="transform" type="rotate" from="120 256 256" to="480 256 256" dur="20s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="76" cy="256" r="8" fill="#f59e0b">
+    <animateTransform attributeName="transform" type="rotate" from="240 256 256" to="600 256 256" dur="20s" repeatCount="indefinite"/>
+  </circle>
+  
+  <!-- Gradients -->
+  <defs>
+    <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4a9eff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7c3aed;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#7c3aed;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f59e0b;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="gradient3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f59e0b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#4a9eff;stop-opacity:1" />
+    </linearGradient>
+    
+    <radialGradient id="satelliteGradient">
+      <stop offset="0%" style="stop-color:#4a9eff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1a2847;stop-opacity:1" />
+    </radialGradient>
+    
+    <radialGradient id="coreGradient">
+      <stop offset="0%" style="stop-color:#7c3aed;stop-opacity:0.8" />
+      <stop offset="100%" style="stop-color:#1a2847;stop-opacity:1" />
+    </radialGradient>
+    
+    <linearGradient id="panelGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#4a9eff;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#60a5fa;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#4a9eff;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+</svg>

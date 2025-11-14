@@ -1,0 +1,792 @@
+{
+  "name": "devorbit",
+  "displayName": "DevOrbit",
+  "description": "Everything you need, revolving around your development workflow - task management, snippets, focus mode, and smart notifications",
+  "version": "0.1.0",
+  "publisher": "devorbit",
+  "author": {
+    "name": "DevOrbit Team"
+  },
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#0a0e27",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/devorbit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-org/devorbit/issues"
+  },
+  "homepage": "https://github.com/your-org/devorbit#readme",
+  "keywords": [
+    "productivity",
+    "todo",
+    "task management",
+    "snippets",
+    "focus mode",
+    "pomodoro",
+    "notifications",
+    "developer tools",
+    "workflow",
+    "efficiency",
+    "devorbit"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Snippets",
+    "Notebooks"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "devProductivityHub",
+          "title": "DevOrbit",
+          "icon": "media/icons/activity-bar-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "devProductivityHub": [
+        {
+          "id": "devProductivityHub.todoView",
+          "name": "Todo List",
+          "icon": "$(checklist)",
+          "contextualTitle": "Todo List"
+        },
+        {
+          "id": "devProductivityHub.snippetView",
+          "name": "Snippets",
+          "icon": "$(code)",
+          "contextualTitle": "Snippets"
+        },
+        {
+          "id": "devProductivityHub.quickLinksView",
+          "name": "Quick Links",
+          "icon": "$(link)",
+          "contextualTitle": "Quick Links"
+        },
+        {
+          "id": "devProductivityHub.notificationHistory",
+          "name": "Notifications",
+          "icon": "$(bell)",
+          "contextualTitle": "Notification History"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "devProductivityHub.addTodo",
+        "title": "Add Todo",
+        "category": "DevOrbit",
+        "icon": "$(add)"
+      },
+      {
+        "command": "devProductivityHub.editTodo",
+        "title": "Edit Todo",
+        "category": "DevOrbit",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "devProductivityHub.deleteTodo",
+        "title": "Delete Todo",
+        "category": "DevOrbit",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "devProductivityHub.toggleTodoComplete",
+        "title": "Toggle Complete",
+        "category": "DevOrbit",
+        "icon": "$(check)"
+      },
+      {
+        "command": "devProductivityHub.setTodoPriority",
+        "title": "Set Priority",
+        "category": "DevOrbit",
+        "icon": "$(symbol-numeric)"
+      },
+      {
+        "command": "devProductivityHub.filterTodos",
+        "title": "Filter Todos",
+        "category": "DevOrbit",
+        "icon": "$(filter)"
+      },
+      {
+        "command": "devProductivityHub.sortTodos",
+        "title": "Sort Todos",
+        "category": "DevOrbit",
+        "icon": "$(sort-precedence)"
+      },
+      {
+        "command": "devProductivityHub.refreshTodos",
+        "title": "Refresh Todos",
+        "category": "DevOrbit",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "devProductivityHub.addSnippet",
+        "title": "Add Snippet",
+        "category": "DevOrbit",
+        "icon": "$(add)"
+      },
+      {
+        "command": "devProductivityHub.editSnippet",
+        "title": "Edit Snippet",
+        "category": "DevOrbit",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "devProductivityHub.deleteSnippet",
+        "title": "Delete Snippet",
+        "category": "DevOrbit",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "devProductivityHub.insertSnippet",
+        "title": "Insert Snippet",
+        "category": "DevOrbit",
+        "icon": "$(insert)"
+      },
+      {
+        "command": "devProductivityHub.refreshSnippets",
+        "title": "Refresh Snippets",
+        "category": "DevOrbit",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "devProductivityHub.showAgentStatus",
+        "title": "Show MCP Agent Status",
+        "category": "DevOrbit",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "devProductivityHub.enableAgent",
+        "title": "Enable MCP Agent",
+        "category": "DevOrbit"
+      },
+      {
+        "command": "devProductivityHub.disableAgent",
+        "title": "Disable MCP Agent",
+        "category": "DevOrbit"
+      },
+      {
+        "command": "devProductivityHub.triggerAgent",
+        "title": "Trigger MCP Agent Now",
+        "category": "DevOrbit"
+      },
+      {
+        "command": "devProductivityHub.configureMCPTools",
+        "title": "Configure MCP Tools",
+        "category": "DevOrbit",
+        "icon": "$(tools)"
+      },
+      {
+        "command": "devProductivityHub.toggleMCPTool",
+        "title": "Toggle MCP Tool",
+        "category": "DevOrbit"
+      },
+      {
+        "command": "devProductivityHub.editMCPToolPrompt",
+        "title": "Edit Analysis Prompt",
+        "category": "DevOrbit",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "devProductivityHub.testMCPTool",
+        "title": "Test Tool Now",
+        "category": "DevOrbit",
+        "icon": "$(play)"
+      },
+      {
+        "command": "devProductivityHub.refreshMCPTools",
+        "title": "Refresh MCP Tools",
+        "category": "DevOrbit",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "devProductivityHub.debugMCPTools",
+        "title": "Debug: Show Available MCP Tools",
+        "category": "DevOrbit"
+      },
+      {
+        "command": "devProductivityHub.refreshNotifications",
+        "title": "Refresh Notifications",
+        "category": "DevOrbit",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "devProductivityHub.dismissNotification",
+        "title": "Dismiss Notification",
+        "category": "DevOrbit",
+        "icon": "$(close)"
+      },
+      {
+        "command": "devProductivityHub.clearAllNotifications",
+        "title": "Clear All Notifications",
+        "category": "DevOrbit",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "devProductivityHub.filterNotificationsBySource",
+        "title": "Filter by Source",
+        "category": "DevOrbit",
+        "icon": "$(filter)"
+      },
+      {
+        "command": "devProductivityHub.filterNotificationsBySentry",
+        "title": "Show Sentry Only",
+        "category": "DevOrbit"
+      },
+      {
+        "command": "devProductivityHub.filterNotificationsByGitHub",
+        "title": "Show GitHub Only",
+        "category": "DevOrbit"
+      },
+      {
+        "command": "devProductivityHub.filterNotificationsByFocus",
+        "title": "Show Focus Only",
+        "category": "DevOrbit"
+      },
+      {
+        "command": "devProductivityHub.clearNotificationFilter",
+        "title": "Clear Filter",
+        "category": "DevOrbit"
+      },
+      {
+        "command": "devProductivityHub.openNotificationLink",
+        "title": "Open Link",
+        "category": "DevOrbit"
+      },
+      {
+        "command": "devProductivityHub.addQuickLink",
+        "title": "Add Quick Link",
+        "category": "DevOrbit",
+        "icon": "$(add)"
+      },
+      {
+        "command": "devProductivityHub.editQuickLink",
+        "title": "Edit Quick Link",
+        "category": "DevOrbit",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "devProductivityHub.deleteQuickLink",
+        "title": "Delete Quick Link",
+        "category": "DevOrbit",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "devProductivityHub.openQuickLink",
+        "title": "Open Quick Link",
+        "category": "DevOrbit"
+      },
+      {
+        "command": "devProductivityHub.refreshQuickLinks",
+        "title": "Refresh Quick Links",
+        "category": "DevOrbit",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "devProductivityHub.toggleFocus",
+        "title": "Toggle Focus Mode",
+        "category": "DevOrbit",
+        "icon": "$(watch)"
+      },
+      {
+        "command": "devProductivityHub.startFocus",
+        "title": "Start Focus Session",
+        "category": "DevOrbit"
+      },
+      {
+        "command": "devProductivityHub.startBreak",
+        "title": "Start Break",
+        "category": "DevOrbit"
+      },
+      {
+        "command": "devProductivityHub.pauseFocus",
+        "title": "Pause Focus Session",
+        "category": "DevOrbit"
+      },
+      {
+        "command": "devProductivityHub.resumeFocus",
+        "title": "Resume Focus Session",
+        "category": "DevOrbit"
+      },
+      {
+        "command": "devProductivityHub.stopFocus",
+        "title": "Stop Focus Session",
+        "category": "DevOrbit"
+      },
+      {
+        "command": "devProductivityHub.createReminder",
+        "title": "Create Reminder",
+        "category": "DevOrbit",
+        "icon": "$(bell)"
+      },
+      {
+        "command": "devProductivityHub.openSettings",
+        "title": "Open Extension Settings",
+        "category": "DevOrbit",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "devProductivityHub.openTodoSettings",
+        "title": "Open Todo Settings",
+        "category": "DevOrbit"
+      },
+      {
+        "command": "devProductivityHub.openSnippetSettings",
+        "title": "Open Snippet Settings",
+        "category": "DevOrbit"
+      },
+      {
+        "command": "devProductivityHub.openFocusModeSettings",
+        "title": "Open Focus Mode Settings",
+        "category": "DevOrbit"
+      },
+      {
+        "command": "devProductivityHub.openSentrySettings",
+        "title": "Open Sentry Settings",
+        "category": "DevOrbit"
+      },
+      {
+        "command": "devProductivityHub.openGitHubSettings",
+        "title": "Open GitHub Settings",
+        "category": "DevOrbit"
+      },
+      {
+        "command": "devProductivityHub.openNotificationSettings",
+        "title": "Open Notification Settings",
+        "category": "DevOrbit"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "devProductivityHub.addTodo",
+        "key": "ctrl+shift+t",
+        "mac": "cmd+shift+t",
+        "when": "!terminalFocus"
+      },
+      {
+        "command": "devProductivityHub.toggleFocus",
+        "key": "ctrl+shift+f",
+        "mac": "cmd+shift+f",
+        "when": "!terminalFocus"
+      },
+      {
+        "command": "devProductivityHub.addSnippet",
+        "key": "ctrl+shift+s",
+        "mac": "cmd+shift+s",
+        "when": "!terminalFocus"
+      },
+      {
+        "command": "devProductivityHub.addQuickLink",
+        "key": "ctrl+shift+l",
+        "mac": "cmd+shift+l",
+        "when": "!terminalFocus"
+      },
+      {
+        "command": "devProductivityHub.createReminder",
+        "key": "ctrl+shift+r",
+        "mac": "cmd+shift+r",
+        "when": "!terminalFocus"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "devProductivityHub.addTodo",
+          "when": "view == devProductivityHub.todoView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "devProductivityHub.refreshTodos",
+          "when": "view == devProductivityHub.todoView",
+          "group": "navigation@2"
+        },
+        {
+          "command": "devProductivityHub.filterTodos",
+          "when": "view == devProductivityHub.todoView",
+          "group": "1_filter@1"
+        },
+        {
+          "command": "devProductivityHub.sortTodos",
+          "when": "view == devProductivityHub.todoView",
+          "group": "1_filter@2"
+        },
+        {
+          "command": "devProductivityHub.addSnippet",
+          "when": "view == devProductivityHub.snippetView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "devProductivityHub.refreshSnippets",
+          "when": "view == devProductivityHub.snippetView",
+          "group": "navigation@2"
+        },
+        {
+          "command": "devProductivityHub.configureMCPTools",
+          "when": "view == devProductivityHub.mcpToolsView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "devProductivityHub.refreshMCPTools",
+          "when": "view == devProductivityHub.mcpToolsView",
+          "group": "navigation@2"
+        },
+        {
+          "command": "devProductivityHub.refreshNotifications",
+          "when": "view == devProductivityHub.notificationHistory",
+          "group": "navigation@1"
+        },
+        {
+          "command": "devProductivityHub.filterNotificationsBySource",
+          "when": "view == devProductivityHub.notificationHistory",
+          "group": "1_filter@1"
+        },
+        {
+          "command": "devProductivityHub.clearAllNotifications",
+          "when": "view == devProductivityHub.notificationHistory",
+          "group": "2_actions@1"
+        },
+        {
+          "command": "devProductivityHub.createReminder",
+          "when": "view == devProductivityHub.notificationHistory",
+          "group": "navigation@3"
+        },
+        {
+          "command": "devProductivityHub.addQuickLink",
+          "when": "view == devProductivityHub.quickLinksView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "devProductivityHub.refreshQuickLinks",
+          "when": "view == devProductivityHub.quickLinksView",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "devProductivityHub.editTodo",
+          "when": "view == devProductivityHub.todoView",
+          "group": "inline@1"
+        },
+        {
+          "command": "devProductivityHub.deleteTodo",
+          "when": "view == devProductivityHub.todoView",
+          "group": "inline@2"
+        },
+        {
+          "command": "devProductivityHub.toggleTodoComplete",
+          "when": "view == devProductivityHub.todoView && viewItem == todoActive",
+          "group": "1_actions@1"
+        },
+        {
+          "command": "devProductivityHub.setTodoPriority",
+          "when": "view == devProductivityHub.todoView",
+          "group": "1_modify@1"
+        },
+        {
+          "command": "devProductivityHub.deleteTodo",
+          "when": "view == devProductivityHub.todoView",
+          "group": "2_delete@1"
+        },
+        {
+          "command": "devProductivityHub.editSnippet",
+          "when": "view == devProductivityHub.snippetView && viewItem == snippet",
+          "group": "inline@1"
+        },
+        {
+          "command": "devProductivityHub.deleteSnippet",
+          "when": "view == devProductivityHub.snippetView && viewItem == snippet",
+          "group": "inline@2"
+        },
+        {
+          "command": "devProductivityHub.insertSnippet",
+          "when": "view == devProductivityHub.snippetView && viewItem == snippet",
+          "group": "1_actions@1"
+        },
+        {
+          "command": "devProductivityHub.editSnippet",
+          "when": "view == devProductivityHub.snippetView && viewItem == snippet",
+          "group": "2_modify@1"
+        },
+        {
+          "command": "devProductivityHub.deleteSnippet",
+          "when": "view == devProductivityHub.snippetView && viewItem == snippet",
+          "group": "3_delete@1"
+        },
+        {
+          "command": "devProductivityHub.editMCPToolPrompt",
+          "when": "view == devProductivityHub.mcpToolsView",
+          "group": "inline@1"
+        },
+        {
+          "command": "devProductivityHub.testMCPTool",
+          "when": "view == devProductivityHub.mcpToolsView",
+          "group": "inline@2"
+        },
+        {
+          "command": "devProductivityHub.toggleMCPTool",
+          "when": "view == devProductivityHub.mcpToolsView",
+          "group": "1_actions@1"
+        },
+        {
+          "command": "devProductivityHub.editMCPToolPrompt",
+          "when": "view == devProductivityHub.mcpToolsView",
+          "group": "2_modify@1"
+        },
+        {
+          "command": "devProductivityHub.testMCPTool",
+          "when": "view == devProductivityHub.mcpToolsView",
+          "group": "2_modify@2"
+        },
+        {
+          "command": "devProductivityHub.dismissNotification",
+          "when": "view == devProductivityHub.notificationHistory && viewItem == notificationActive",
+          "group": "inline@1"
+        },
+        {
+          "command": "devProductivityHub.dismissNotification",
+          "when": "view == devProductivityHub.notificationHistory && viewItem == notificationActive",
+          "group": "1_actions@1"
+        },
+        {
+          "command": "devProductivityHub.editQuickLink",
+          "when": "view == devProductivityHub.quickLinksView && viewItem == quicklink",
+          "group": "inline@1"
+        },
+        {
+          "command": "devProductivityHub.deleteQuickLink",
+          "when": "view == devProductivityHub.quickLinksView && viewItem == quicklink",
+          "group": "inline@2"
+        },
+        {
+          "command": "devProductivityHub.openQuickLink",
+          "when": "view == devProductivityHub.quickLinksView && viewItem == quicklink",
+          "group": "1_actions@1"
+        },
+        {
+          "command": "devProductivityHub.editQuickLink",
+          "when": "view == devProductivityHub.quickLinksView && viewItem == quicklink",
+          "group": "2_modify@1"
+        },
+        {
+          "command": "devProductivityHub.deleteQuickLink",
+          "when": "view == devProductivityHub.quickLinksView && viewItem == quicklink",
+          "group": "3_delete@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "DevOrbit",
+      "properties": {
+        "devProductivityHub.todo.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable todo list feature",
+          "order": 1
+        },
+        "devProductivityHub.snippetBar.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable snippet manager",
+          "order": 2
+        },
+        "devProductivityHub.snippetBar.position": {
+          "type": "string",
+          "enum": ["top", "bottom"],
+          "default": "top",
+          "description": "Position of snippet bar in the editor",
+          "order": 3
+        },
+        "devProductivityHub.focusMode.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable focus mode feature with Pomodoro-style timer",
+          "order": 4
+        },
+        "devProductivityHub.focusMode.defaultDuration": {
+          "type": "number",
+          "default": 25,
+          "minimum": 1,
+          "maximum": 120,
+          "description": "Default focus session duration in minutes",
+          "order": 5
+        },
+        "devProductivityHub.contextSwitcher.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable context switcher for quick access to related files and branches",
+          "order": 6
+        },
+        "devProductivityHub.contextSwitcher.autoDetect": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically detect work contexts based on file access patterns",
+          "order": 7
+        },
+        "devProductivityHub.sentry.enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable Sentry error monitoring integration",
+          "order": 8
+        },
+        "devProductivityHub.sentry.apiToken": {
+          "type": "string",
+          "default": "",
+          "description": "Sentry API authentication token (required when Sentry is enabled)",
+          "order": 9
+        },
+        "devProductivityHub.sentry.organization": {
+          "type": "string",
+          "default": "",
+          "description": "Sentry organization slug (required when Sentry is enabled)",
+          "order": 10
+        },
+        "devProductivityHub.sentry.projects": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "List of Sentry project slugs to monitor (required when Sentry is enabled)",
+          "order": 11
+        },
+        "devProductivityHub.sentry.updateInterval": {
+          "type": "number",
+          "default": 60,
+          "minimum": 5,
+          "maximum": 1440,
+          "description": "Sentry update interval in minutes (5-1440)",
+          "order": 12
+        },
+        "devProductivityHub.sentry.errorThreshold": {
+          "type": "number",
+          "default": 5,
+          "minimum": 1,
+          "description": "Minimum number of errors to trigger a notification",
+          "order": 13
+        },
+        "devProductivityHub.github.enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable GitHub repository monitoring integration",
+          "order": 14
+        },
+        "devProductivityHub.github.token": {
+          "type": "string",
+          "default": "",
+          "description": "GitHub personal access token (required when GitHub monitoring is enabled)",
+          "order": 15
+        },
+        "devProductivityHub.github.repositories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "List of GitHub repositories to monitor in format 'owner/repo' (required when GitHub is enabled)",
+          "order": 16
+        },
+        "devProductivityHub.github.updateInterval": {
+          "type": "number",
+          "default": 30,
+          "minimum": 5,
+          "maximum": 1440,
+          "description": "GitHub update interval in minutes (5-1440)",
+          "order": 17
+        },
+        "devProductivityHub.github.filterByUser": {
+          "type": "boolean",
+          "default": true,
+          "description": "Only show GitHub events relevant to the authenticated user",
+          "order": 18
+        },
+        "devProductivityHub.github.eventTypes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["pull_request", "issue", "release", "mention", "review", "commit"]
+          },
+          "default": ["pull_request", "issue", "mention", "review"],
+          "description": "Types of GitHub events to monitor",
+          "order": 19
+        },
+        "devProductivityHub.notifications.highPriorityImmediate": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show high priority notifications immediately",
+          "order": 20
+        },
+        "devProductivityHub.notifications.batchInterval": {
+          "type": "number",
+          "default": 15,
+          "minimum": 1,
+          "maximum": 120,
+          "description": "Batch interval for medium priority notifications in minutes (1-120)",
+          "order": 21
+        },
+        "devProductivityHub.notifications.lowPriorityBatchInterval": {
+          "type": "number",
+          "default": 60,
+          "minimum": 15,
+          "maximum": 1440,
+          "description": "Batch interval for low priority notifications in minutes (15-1440)",
+          "order": 22
+        },
+        "devProductivityHub.ai.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable AI-powered features using GitHub Copilot",
+          "order": 23
+        },
+        "devProductivityHub.mcp.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable MCP agents for external service monitoring",
+          "order": 24
+        },
+        "devProductivityHub.mcp.updateInterval": {
+          "type": "number",
+          "default": 15,
+          "minimum": 5,
+          "maximum": 1440,
+          "description": "MCP agent update interval in minutes (5-1440)",
+          "order": 25
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "node esbuild.js --production",
+    "watch": "node esbuild.js --watch",
+    "lint": "eslint src --ext ts",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\"",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^20.x",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.x",
+    "@typescript-eslint/parser": "^6.x",
+    "esbuild": "^0.19.x",
+    "eslint": "^8.x",
+    "prettier": "^3.x",
+    "typescript": "^5.x"
+  },
+  "dependencies": {}
+}

@@ -1,0 +1,6 @@
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Sentry Notification Icon -->
+  <path d="M8 2L14 8L8 14L2 8L8 2Z" fill="#362d59" stroke="#362d59" stroke-width="1"/>
+  <path d="M8 5V9" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="8" cy="11" r="0.75" fill="white"/>
+</svg>

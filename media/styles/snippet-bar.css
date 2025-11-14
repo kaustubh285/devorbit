@@ -1,0 +1,214 @@
+/**
+ * Snippet Bar Webview Styles
+ * Theme-compatible styles for the horizontal snippet bar
+ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+  color: var(--vscode-foreground);
+  background-color: var(--vscode-editor-background);
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 8px;
+}
+
+/* Main container */
+.snippet-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 40px;
+  flex-wrap: nowrap;
+}
+
+/* Snippet and shortcut items */
+.snippet-item,
+.shortcut-item,
+.add-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background-color: var(--vscode-button-secondaryBackground);
+  color: var(--vscode-button-secondaryForeground);
+  border: 1px solid var(--vscode-button-border, transparent);
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  position: relative;
+  user-select: none;
+}
+
+.snippet-item:hover,
+.shortcut-item:hover {
+  background-color: var(--vscode-button-secondaryHoverBackground);
+}
+
+.snippet-item:active,
+.shortcut-item:active {
+  transform: scale(0.98);
+}
+
+/* Add button styling */
+.add-button {
+  background-color: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  font-weight: 500;
+  border: none;
+}
+
+.add-button:hover {
+  background-color: var(--vscode-button-hoverBackground);
+}
+
+.add-button:active {
+  transform: scale(0.98);
+}
+
+/* Icons */
+.item-icon {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.item-label {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* Context menu */
+.context-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 4px;
+  background-color: var(--vscode-menu-background);
+  border: 1px solid var(--vscode-menu-border, var(--vscode-panel-border));
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  display: none;
+  min-width: 120px;
+  overflow: hidden;
+}
+
+.context-menu.show {
+  display: block;
+}
+
+.context-menu-item {
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background-color 0.15s ease;
+}
+
+.context-menu-item:hover {
+  background-color: var(--vscode-menu-selectionBackground);
+  color: var(--vscode-menu-selectionForeground);
+}
+
+/* Divider between snippets and shortcuts */
+.divider {
+  width: 1px;
+  height: 24px;
+  background-color: var(--vscode-panel-border);
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+
+/* Tooltip */
+.tooltip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 8px;
+  padding: 6px 10px;
+  background-color: var(--vscode-editorHoverWidget-background);
+  border: 1px solid var(--vscode-editorHoverWidget-border, var(--vscode-panel-border));
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  max-width: 300px;
+  z-index: 999;
+  display: none;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.snippet-item:hover .tooltip,
+.shortcut-item:hover .tooltip {
+  display: block;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .snippet-bar {
+    gap: 6px;
+  }
+  
+  .snippet-item,
+  .shortcut-item,
+  .add-button {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+  
+  .item-icon {
+    font-size: 13px;
+  }
+}
+
+/* High contrast theme support */
+@media (prefers-contrast: high) {
+  .snippet-item,
+  .shortcut-item,
+  .add-button {
+    border: 2px solid var(--vscode-contrastBorder, var(--vscode-button-border));
+  }
+  
+  .context-menu {
+    border: 2px solid var(--vscode-contrastBorder, var(--vscode-menu-border));
+  }
+  
+  .tooltip {
+    border: 2px solid var(--vscode-contrastBorder, var(--vscode-editorHoverWidget-border));
+  }
+}
+
+/* Focus visible for keyboard navigation */
+.snippet-item:focus-visible,
+.shortcut-item:focus-visible,
+.add-button:focus-visible {
+  outline: 2px solid var(--vscode-focusBorder);
+  outline-offset: 2px;
+}
+
+.context-menu-item:focus-visible {
+  outline: 1px solid var(--vscode-focusBorder);
+  outline-offset: -1px;
+}

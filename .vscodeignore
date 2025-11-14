@@ -1,0 +1,52 @@
+# Development files
+.vscode/**
+.vscode-test/**
+src/**
+node_modules/**
+
+# Build configuration
+.gitignore
+.prettierrc.json
+.prettierignore
+.eslintrc.json
+tsconfig.json
+esbuild.js
+
+# Source maps and TypeScript files
+**/*.map
+**/*.ts
+
+# Documentation (keep only essential docs)
+.kiro/**
+docs/CREATING_AGENTS.md
+docs/MCP_SETUP.md
+docs/QUICK_MCP_SETUP.md
+QUICK_START.md
+TEST_FOCUS_MODE.md
+
+# Git files
+.git/**
+.github/**
+
+# Test files
+**/*.test.ts
+**/*.spec.ts
+test/**
+tests/**
+
+# Logs and temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Package manager files
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# IDE files
+*.swp
+*.swo
+*~
+.idea/**

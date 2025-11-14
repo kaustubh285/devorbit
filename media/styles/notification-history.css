@@ -1,0 +1,367 @@
+/**
+ * Notification History Webview Styles
+ * Theme-compatible styles for the notification history panel
+ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+  color: var(--vscode-foreground);
+  background-color: var(--vscode-sideBar-background);
+  padding: 12px;
+  overflow-y: auto;
+}
+
+/* Container */
+.notification-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Empty state */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--vscode-descriptionForeground);
+}
+
+.empty-state-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.empty-state-text {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Notification item */
+.notification-item {
+  background-color: var(--vscode-editor-background);
+  border: 1px solid var(--vscode-panel-border);
+  border-radius: 6px;
+  padding: 12px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  position: relative;
+}
+
+.notification-item:hover {
+  background-color: var(--vscode-list-hoverBackground);
+  border-color: var(--vscode-list-hoverBorder, var(--vscode-panel-border));
+}
+
+.notification-item.dismissed {
+  opacity: 0.6;
+}
+
+/* Notification header */
+.notification-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.notification-source-icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.notification-source-icon img {
+  width: 16px;
+  height: 16px;
+}
+
+.notification-header-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.notification-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.notification-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--vscode-descriptionForeground);
+}
+
+.notification-priority {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.notification-priority.high {
+  background-color: rgba(244, 135, 113, 0.2);
+  color: #f48771;
+}
+
+.notification-priority.medium {
+  background-color: rgba(226, 192, 141, 0.2);
+  color: #e2c08d;
+}
+
+.notification-priority.low {
+  background-color: rgba(137, 209, 133, 0.2);
+  color: #89d185;
+}
+
+.notification-timestamp {
+  font-size: 11px;
+  color: var(--vscode-descriptionForeground);
+}
+
+/* Notification body */
+.notification-message {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 8px;
+  color: var(--vscode-foreground);
+  word-wrap: break-word;
+}
+
+/* Notification actions */
+.notification-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.notification-action {
+  padding: 4px 10px;
+  background-color: var(--vscode-button-secondaryBackground);
+  color: var(--vscode-button-secondaryForeground);
+  border: 1px solid var(--vscode-button-border, transparent);
+  border-radius: 3px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.notification-action:hover {
+  background-color: var(--vscode-button-secondaryHoverBackground);
+}
+
+.notification-action.primary {
+  background-color: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  border: none;
+}
+
+.notification-action.primary:hover {
+  background-color: var(--vscode-button-hoverBackground);
+}
+
+/* Dismiss button */
+.notification-dismiss {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: var(--vscode-descriptionForeground);
+  cursor: pointer;
+  border-radius: 3px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  opacity: 0;
+}
+
+.notification-item:hover .notification-dismiss {
+  opacity: 1;
+}
+
+.notification-dismiss:hover {
+  background-color: var(--vscode-toolbar-hoverBackground);
+  color: var(--vscode-foreground);
+}
+
+/* Source badge */
+.notification-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--vscode-descriptionForeground);
+}
+
+.notification-source-badge {
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.notification-source-badge.sentry {
+  background-color: rgba(54, 45, 89, 0.3);
+  color: #8b7bb8;
+}
+
+.notification-source-badge.github {
+  background-color: rgba(110, 64, 201, 0.3);
+  color: #9b7dd4;
+}
+
+.notification-source-badge.focus {
+  background-color: rgba(0, 122, 204, 0.3);
+  color: #4daafc;
+}
+
+.notification-source-badge.mcp {
+  background-color: rgba(78, 201, 176, 0.3);
+  color: #5dd5b8;
+}
+
+/* Link styling */
+.notification-link {
+  color: var(--vscode-textLink-foreground);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.notification-link:hover {
+  text-decoration: underline;
+  color: var(--vscode-textLink-activeForeground);
+}
+
+/* Responsive adjustments */
+@media (max-width: 400px) {
+  body {
+    padding: 8px;
+  }
+  
+  .notification-item {
+    padding: 10px;
+  }
+  
+  .notification-actions {
+    flex-direction: column;
+  }
+  
+  .notification-action {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* High contrast theme support */
+@media (prefers-contrast: high) {
+  .notification-item {
+    border: 2px solid var(--vscode-contrastBorder, var(--vscode-panel-border));
+  }
+  
+  .notification-action {
+    border: 2px solid var(--vscode-contrastBorder, var(--vscode-button-border));
+  }
+  
+  .notification-priority,
+  .notification-source-badge {
+    border: 1px solid currentColor;
+  }
+}
+
+/* Focus visible for keyboard navigation */
+.notification-item:focus-visible {
+  outline: 2px solid var(--vscode-focusBorder);
+  outline-offset: 2px;
+}
+
+.notification-action:focus-visible,
+.notification-dismiss:focus-visible {
+  outline: 2px solid var(--vscode-focusBorder);
+  outline-offset: 1px;
+}
+
+/* Loading state */
+.loading-spinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--vscode-panel-border);
+  border-top-color: var(--vscode-progressBar-background);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Filter indicator */
+.filter-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background-color: var(--vscode-inputOption-activeBackground);
+  border: 1px solid var(--vscode-inputOption-activeBorder);
+  border-radius: 4px;
+  margin-bottom: 12px;
+  font-size: 12px;
+}
+
+.filter-indicator-text {
+  flex: 1;
+  color: var(--vscode-inputOption-activeForeground);
+}
+
+.filter-clear {
+  background: none;
+  border: none;
+  color: var(--vscode-inputOption-activeForeground);
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.filter-clear:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
