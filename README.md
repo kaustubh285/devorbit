@@ -99,6 +99,33 @@ Flexible integration with any Model Context Protocol (MCP) server.
 - Test tools on-demand
 - View available tools from connected servers
 
+## Compatibility
+
+DevOrbit is designed to work with **VS Code and VS Code-based editors** including:
+
+- ✅ **Visual Studio Code** (1.85.0+) - Full support
+- ✅ **Cursor** - Core features fully supported
+- ✅ **Kiro** - Core features fully supported
+- ✅ **VSCodium** - Core features fully supported
+- ✅ **Other VS Code forks** - Core features should work
+
+### Feature Compatibility
+
+**Core Features (Work Everywhere):**
+- ✅ Todo List Management
+- ✅ Quick Notes
+- ✅ Snippet Manager
+- ✅ Focus Mode
+- ✅ Quick Links
+- ✅ Smart Notifications
+
+**AI-Powered Features (Require GitHub Copilot):**
+- ⚠️ Sentry Integration (MCP)
+- ⚠️ GitHub Integration (MCP)
+- ⚠️ Universal MCP Agent
+
+The extension gracefully handles AI unavailability - if GitHub Copilot isn't available, core features continue to work normally and MCP features are automatically disabled.
+
 ## Installation
 
 ### Option 1: Install from Source (Easiest for Now)
