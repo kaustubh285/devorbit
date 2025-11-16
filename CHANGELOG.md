@@ -7,11 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Initial development in progress
+
+### Fixed
+- **Notes Feature**: Fixed webview provider registration issue
+  - Added missing `"type": "webview"` property in package.json view configuration
+  - Notes panel now displays correctly without "no data provider registered" error
+
 ## [0.1.0] - 2024-11-14
 
 ### Added
 
 #### Core Features
+- **Quick Notes**: Simple scratchpad for jotting down quick thoughts, code snippets, and debugging notes
+  - Single scrollable text editor with monospace font
+  - Auto-save functionality (500ms debounce)
+  - Real-time character and line count statistics
+  - Tab key support for proper indentation
+  - Clear button with confirmation dialog
+  - Workspace-specific storage
+  - Configurable font size and auto-save delay
+
 - **Todo List Management**: Built-in task management with priority levels, filtering, and sorting
   - Create, edit, and delete tasks with inline editing support
   - Set priority levels (low, medium, high) with visual indicators

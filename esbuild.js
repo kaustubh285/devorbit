@@ -8,13 +8,14 @@ async function main() {
     entryPoints: ['src/extension.ts'],
     bundle: true,
     format: 'cjs',
-    minify: production,
+    minify: false, // Disabled to prevent tree-shaking issues
     sourcemap: !production,
     sourcesContent: false,
     platform: 'node',
     outfile: 'dist/extension.js',
     external: ['vscode'],
     logLevel: 'info',
+    treeShaking: false,
     plugins: [
       {
         name: 'watch-plugin',

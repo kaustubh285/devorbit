@@ -65,6 +65,13 @@
           "contextualTitle": "Todo List"
         },
         {
+          "id": "devProductivityHub.notesView",
+          "name": "Notes",
+          "type": "webview",
+          "icon": "$(note)",
+          "contextualTitle": "Quick Notes"
+        },
+        {
           "id": "devProductivityHub.snippetView",
           "name": "Snippets",
           "icon": "$(code)",
@@ -344,6 +351,7 @@
         "title": "Open Todo Settings",
         "category": "DevOrbit"
       },
+
       {
         "command": "devProductivityHub.openSnippetSettings",
         "title": "Open Snippet Settings",
@@ -377,6 +385,7 @@
         "mac": "cmd+shift+t",
         "when": "!terminalFocus"
       },
+
       {
         "command": "devProductivityHub.toggleFocus",
         "key": "ctrl+shift+f",
@@ -597,24 +606,46 @@
           "description": "Enable todo list feature",
           "order": 1
         },
+        "devProductivityHub.notes.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable quick notes scratchpad",
+          "order": 2
+        },
+        "devProductivityHub.notes.autoSaveDelay": {
+          "type": "number",
+          "default": 500,
+          "minimum": 100,
+          "maximum": 5000,
+          "description": "Auto-save delay in milliseconds (100-5000)",
+          "order": 6
+        },
+        "devProductivityHub.notes.fontSize": {
+          "type": "number",
+          "default": 13,
+          "minimum": 10,
+          "maximum": 24,
+          "description": "Font size for notes editor (10-24)",
+          "order": 7
+        },
         "devProductivityHub.snippetBar.enabled": {
           "type": "boolean",
           "default": true,
           "description": "Enable snippet manager",
-          "order": 2
+          "order": 8
         },
         "devProductivityHub.snippetBar.position": {
           "type": "string",
           "enum": ["top", "bottom"],
           "default": "top",
           "description": "Position of snippet bar in the editor",
-          "order": 3
+          "order": 6
         },
         "devProductivityHub.focusMode.enabled": {
           "type": "boolean",
           "default": true,
           "description": "Enable focus mode feature with Pomodoro-style timer",
-          "order": 4
+          "order": 7
         },
         "devProductivityHub.focusMode.defaultDuration": {
           "type": "number",
@@ -622,7 +653,7 @@
           "minimum": 1,
           "maximum": 120,
           "description": "Default focus session duration in minutes",
-          "order": 5
+          "order": 8
         },
         "devProductivityHub.contextSwitcher.enabled": {
           "type": "boolean",

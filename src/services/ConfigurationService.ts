@@ -8,6 +8,15 @@ export interface TodoConfig {
 }
 
 /**
+ * Configuration for Notes feature
+ */
+export interface NotesConfig {
+  enabled: boolean;
+  autoSaveDelay: number;
+  fontSize: number;
+}
+
+/**
  * Configuration for Snippet Bar feature
  */
 export interface SnippetBarConfig {
@@ -84,6 +93,7 @@ export interface MCPConfig {
  */
 export interface ExtensionConfig {
   todo: TodoConfig;
+  notes: NotesConfig;
   snippetBar: SnippetBarConfig;
   focusMode: FocusModeConfig;
   contextSwitcher: ContextSwitcherConfig;
@@ -115,6 +125,7 @@ export interface IConfigurationService {
    * Get configuration for a specific feature
    */
   getTodoConfig(): TodoConfig;
+  getNotesConfig(): NotesConfig;
   getSnippetBarConfig(): SnippetBarConfig;
   getFocusModeConfig(): FocusModeConfig;
   getContextSwitcherConfig(): ContextSwitcherConfig;
@@ -266,6 +277,7 @@ export class ConfigurationService implements IConfigurationService {
 
     return {
       todo: this.getTodoConfig(),
+      notes: this.getNotesConfig(),
       snippetBar: this.getSnippetBarConfig(),
       focusMode: this.getFocusModeConfig(),
       contextSwitcher: this.getContextSwitcherConfig(),
@@ -280,6 +292,14 @@ export class ConfigurationService implements IConfigurationService {
   getTodoConfig(): TodoConfig {
     return {
       enabled: this.getConfigValue('todo.enabled', true)
+    };
+  }
+
+  getNotesConfig(): NotesConfig {
+    return {
+      enabled: this.getConfigValue('notes.enabled', true),
+      autoSaveDelay: this.getConfigValue('notes.autoSaveDelay', 500),
+      fontSize: this.getConfigValue('notes.fontSize', 13)
     };
   }
 
@@ -462,6 +482,7 @@ export class ConfigurationService implements IConfigurationService {
 
     const featureNames: Record<keyof ExtensionConfig, string> = {
       todo: 'Todo',
+      notes: 'Notes',
       snippetBar: 'Snippet Bar',
       focusMode: 'Focus Mode',
       contextSwitcher: 'Context Switcher',
@@ -501,6 +522,7 @@ export class ConfigurationService implements IConfigurationService {
   getSettingsCommand(feature: keyof ExtensionConfig): string {
     const commandMap: Record<keyof ExtensionConfig, string> = {
       todo: 'devProductivityHub.openTodoSettings',
+      notes: 'devProductivityHub.openNotesSettings',
       snippetBar: 'devProductivityHub.openSnippetSettings',
       focusMode: 'devProductivityHub.openFocusModeSettings',
       contextSwitcher: 'devProductivityHub.openSettings',

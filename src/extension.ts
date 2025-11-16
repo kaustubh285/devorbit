@@ -2,6 +2,8 @@ import * as vscode from 'vscode';
 import { StorageService, UIService, ConfigurationService } from './services';
 import { TodoManager } from './managers/TodoManager';
 import { TodoUIManager } from './managers/TodoUIManager';
+import { NotesWebviewProvider } from './ui/NotesWebviewProvider';
+import { NotesManager } from './managers/NotesManager';
 import { SnippetManager } from './managers/SnippetManager';
 import { SnippetUIManager } from './managers/SnippetUIManager';
 import { NotificationManager } from './managers/NotificationManager';
@@ -24,6 +26,8 @@ import { GitHubMCPAgent } from './agents/GitHubMCPAgent';
 interface ManagerInstances {
   todoManager?: TodoManager;
   todoUIManager?: TodoUIManager;
+  notesManager?: NotesManager;
+  notesWebviewProvider?: NotesWebviewProvider;
   snippetManager?: SnippetManager;
   snippetUIManager?: SnippetUIManager;
   focusManager?: FocusManager;
@@ -156,6 +160,14 @@ async function initializeManagers(context: vscode.ExtensionContext): Promise<voi
     managers.todoUIManager = new TodoUIManager(managers.todoManager, services.ui, context);
     console.log('  - Todo Manager initialized');
   }
+
+  // Initialize Notes with Webview (always enabled)
+  managers.notesManager = new NotesManager(services.storage);
+  managers.notesWebviewProvider = new NotesWebviewProvider(context.extensionUri, managers.notesManager);
+  context.subscriptions.push(
+    vscode.window.registerWebviewViewProvider('devProductivityHub.notesView', managers.notesWebviewProvider)
+  );
+  console.log('  - Notes Webview Provider initialized');
 
   // Initialize Quick Links Manager (always enabled)
   managers.quickLinkManager = new QuickLinkManager(services.storage);

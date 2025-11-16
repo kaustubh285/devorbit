@@ -1,0 +1,164 @@
+/* Notes Panel Styles */
+
+body {
+  padding: 0;
+  margin: 0;
+  font-family: var(--vscode-font-family);
+  color: var(--vscode-foreground);
+  background-color: var(--vscode-editor-background);
+}
+
+.notes-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Header */
+.notes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--vscode-panel-border);
+  background-color: var(--vscode-sideBar-background);
+}
+
+.notes-header h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vscode-foreground);
+}
+
+.icon-button {
+  background: none;
+  border: none;
+  color: var(--vscode-foreground);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.icon-button:hover {
+  background-color: var(--vscode-toolbar-hoverBackground);
+}
+
+.icon-button:active {
+  background-color: var(--vscode-toolbar-activeBackground);
+}
+
+.codicon {
+  font-family: codicon;
+  font-size: 16px;
+}
+
+/* Editor Area */
+.notes-editor {
+  flex: 1;
+  overflow: hidden;
+  padding: 12px;
+  background-color: var(--vscode-editor-background);
+}
+
+#notesTextarea {
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  padding: 8px;
+  border: 1px solid var(--vscode-input-border);
+  border-radius: 4px;
+  background-color: var(--vscode-input-background);
+  color: var(--vscode-input-foreground);
+  font-family: var(--vscode-editor-font-family), 'Courier New', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  resize: none;
+  outline: none;
+  box-sizing: border-box;
+  overflow-y: auto;
+  white-space: pre;
+  overflow-wrap: normal;
+  tab-size: 2;
+}
+
+#notesTextarea:focus {
+  border-color: var(--vscode-focusBorder);
+  box-shadow: 0 0 0 1px var(--vscode-focusBorder);
+}
+
+#notesTextarea::placeholder {
+  color: var(--vscode-input-placeholderForeground);
+  opacity: 0.6;
+}
+
+/* Footer */
+.notes-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 12px;
+  border-top: 1px solid var(--vscode-panel-border);
+  background-color: var(--vscode-sideBar-background);
+  font-size: 11px;
+  color: var(--vscode-descriptionForeground);
+}
+
+#stats {
+  font-family: var(--vscode-editor-font-family), monospace;
+}
+
+.save-indicator {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  transition: all 0.2s;
+}
+
+.save-indicator.saving {
+  color: var(--vscode-editorWarning-foreground);
+  background-color: var(--vscode-editorWarning-background);
+}
+
+.save-indicator.saved {
+  color: var(--vscode-editorInfo-foreground);
+  background-color: var(--vscode-editorInfo-background);
+}
+
+/* Scrollbar Styling */
+#notesTextarea::-webkit-scrollbar {
+  width: 10px;
+}
+
+#notesTextarea::-webkit-scrollbar-track {
+  background: var(--vscode-scrollbarSlider-background);
+}
+
+#notesTextarea::-webkit-scrollbar-thumb {
+  background: var(--vscode-scrollbarSlider-hoverBackground);
+  border-radius: 5px;
+}
+
+#notesTextarea::-webkit-scrollbar-thumb:hover {
+  background: var(--vscode-scrollbarSlider-activeBackground);
+}
+
+/* Responsive */
+@media (max-width: 300px) {
+  .notes-header h3 {
+    font-size: 12px;
+  }
+  
+  #notesTextarea {
+    font-size: 12px;
+  }
+  
+  .notes-footer {
+    font-size: 10px;
+  }
+}

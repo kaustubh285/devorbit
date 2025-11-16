@@ -21,6 +21,17 @@ Beautiful, built-in task management that keeps you organized without leaving you
 - Persistent storage across VS Code sessions
 - Keyboard shortcuts for quick task creation (`Ctrl+Shift+T` / `Cmd+Shift+T`)
 
+### 📓 Quick Notes
+A simple scratchpad for jotting down quick thoughts, code snippets, and debugging notes.
+
+- Single, scrollable text editor for free-form notes
+- Auto-save functionality (saves as you type)
+- Monospace font perfect for code snippets
+- Character and line count statistics
+- Tab key support for indentation
+- Persistent across VS Code sessions
+- Clear button to reset notes
+
 ### ✂️ Snippet Manager
 Quick access to frequently used code snippets and VS Code commands.
 
